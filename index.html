@@ -42,40 +42,33 @@
   <!-- Centered single-screen stack -->
   <main class="stage">
     <section class="profile-card glass" id="profileCard" aria-label="Thông tin cá nhân">
+      <div class="card-glare" aria-hidden="true"></div>
       <div class="avatar-wrap">
         <div class="avatar-ring"></div>
-        <div class="avatar-core">Y</div>
+        <div class="avatar-core">
+          <img src="assets/avatar.jpg" alt="Đinh Việt Anh" class="avatar-img" />
+        </div>
         <span class="status-dot" title="Available for collabs"></span>
       </div>
 
       <h1 class="display-name">Đinh Việt Anh</h1>
 
-      <div class="badge-bar" aria-label="Huy hiệu">
-        <span class="badge" data-tooltip="Developer · Web & C++">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <div class="hobby-bar" aria-label="Sở thích">
+        <span class="hobby-pill">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polyline points="16 18 22 12 16 6" />
             <polyline points="8 6 2 12 8 18" />
           </svg>
+          <span>Lập trình</span>
         </span>
-        <span class="badge" data-tooltip="Lập trình thi đấu (HSG Tin)">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
-            <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
-            <path d="M4 22h16" />
-            <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" />
-            <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />
-            <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
+        <span class="hobby-pill">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="18.5" cy="17.5" r="3.5" />
+            <circle cx="5.5" cy="17.5" r="3.5" />
+            <circle cx="15" cy="5" r="1" />
+            <path d="M12 17.5V14l-3-3 4-3 2 3h2" />
           </svg>
-        </span>
-        <span class="badge" data-tooltip="Night Owl">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
-          </svg>
-        </span>
-        <span class="badge" data-tooltip="Nhận code web theo yêu cầu">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-            <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z" />
-          </svg>
+          <span>Đạp xe</span>
         </span>
       </div>
 
@@ -122,7 +115,7 @@
 
       <div class="card-divider"></div>
 
-      <a class="project-pill" href="https://class-9a2.pages.dev/" target="_blank" rel="noopener noreferrer">
+      <a class="project-pill" href="https://class-9a2.site" target="_blank" rel="noopener noreferrer">
         <span class="project-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="10" />
@@ -132,20 +125,21 @@
         </span>
         <span class="project-info">
           <strong>Thanh Xuân 9A2</strong>
-          <small>class-9a2.pages.dev · Kỷ niệm lớp 9A2</small>
+          <small>class-9a2.site · Kỷ niệm lớp 9A2</small>
         </span>
         <span class="project-arrow" aria-hidden="true">↗</span>
       </a>
     </section>
 
     <!-- Detached compact music player -->
-    <section class="player-card glass" aria-label="Trình phát nhạc">
+    <section class="player-card glass" id="playerCard" aria-label="Trình phát nhạc">
+      <div class="card-glare" aria-hidden="true"></div>
       <div class="player-top">
-        <div class="disc-icon" id="discIcon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="9" />
-            <circle cx="12" cy="12" r="2.5" />
-          </svg>
+        <div class="cover-wrap" id="trackCoverWrap">
+          <img id="trackCover" src="assets/covers/2gsang.jpg" alt="2gsang" />
+          <div class="eq-bars" id="eqBars" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+          </div>
         </div>
 
         <div class="track-meta">
@@ -191,6 +185,10 @@
   </main>
 
   <div class="toast" id="toast" role="status" aria-live="polite">Đã sao chép @vianh</div>
+
+  <canvas id="cursorCanvas" aria-hidden="true"></canvas>
+  <div id="cursorRing" aria-hidden="true"></div>
+  <div id="cursorDot" aria-hidden="true"></div>
 
   <script src="script.js"></script>
 </body>
