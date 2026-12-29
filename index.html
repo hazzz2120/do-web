@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=2" />
 </head>
 <body>
   <canvas id="bgCanvas" aria-hidden="true"></canvas>
@@ -46,29 +46,27 @@
       <div class="avatar-wrap">
         <div class="avatar-ring"></div>
         <div class="avatar-core">
-          <img src="assets/avatar.jpg" alt="Đinh Việt Anh" class="avatar-img" />
+          <img src="assets/avatar.jpg" alt="Đinh Việt Anh" class="avatar-img" width="84" height="84" />
         </div>
         <span class="status-dot" title="Available for collabs"></span>
       </div>
 
       <h1 class="display-name">Đinh Việt Anh</h1>
 
-      <div class="hobby-bar" aria-label="Sở thích">
-        <span class="hobby-pill">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <div class="badge-bar" aria-label="Sở thích">
+        <span class="badge" data-tooltip="Lập trình" aria-label="Lập trình">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polyline points="16 18 22 12 16 6" />
             <polyline points="8 6 2 12 8 18" />
           </svg>
-          <span>Lập trình</span>
         </span>
-        <span class="hobby-pill">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <span class="badge" data-tooltip="Đạp xe" aria-label="Đạp xe">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="18.5" cy="17.5" r="3.5" />
             <circle cx="5.5" cy="17.5" r="3.5" />
             <circle cx="15" cy="5" r="1" />
             <path d="M12 17.5V14l-3-3 4-3 2 3h2" />
           </svg>
-          <span>Đạp xe</span>
         </span>
       </div>
 
@@ -136,7 +134,7 @@
       <div class="card-glare" aria-hidden="true"></div>
       <div class="player-top">
         <div class="cover-wrap" id="trackCoverWrap">
-          <img id="trackCover" src="assets/covers/2gsang.jpg" alt="2gsang" />
+          <img id="trackCover" src="assets/covers/2gsang.jpg" alt="2gsang" width="48" height="48" />
           <div class="eq-bars" id="eqBars" aria-hidden="true">
             <span></span><span></span><span></span><span></span>
           </div>
@@ -190,6 +188,6 @@
   <div id="cursorRing" aria-hidden="true"></div>
   <div id="cursorDot" aria-hidden="true"></div>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=2"></script>
 </body>
 </html>
