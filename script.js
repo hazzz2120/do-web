@@ -449,7 +449,7 @@ if (isFinePointer && cursorDot && cursorRing && cursorCanvas) {
 
   const sparkles = [];
   const ripples = [];
-  const interactiveSelector = 'a, button, input, [role="button"], [role="slider"], .hobby-pill, .project-pill';
+  const interactiveSelector = 'a, button, input, [role="button"], [role="slider"], .badge, .project-pill, .progress-bar';
 
   const setCursorVisibility = (visible) => {
     cursorVisible = visible;
@@ -469,11 +469,12 @@ if (isFinePointer && cursorDot && cursorRing && cursorCanvas) {
       ringY = mouseY;
       lastSparkleX = mouseX;
       lastSparkleY = mouseY;
+      cursorDot.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) translate(-50%, -50%)`;
+      cursorRing.style.transform = `translate3d(${ringX.toFixed(2)}px, ${ringY.toFixed(2)}px, 0) translate(-50%, -50%)`;
       setCursorVisibility(true);
     }
 
-    cursorDot.style.left = `${mouseX}px`;
-    cursorDot.style.top = `${mouseY}px`;
+    cursorDot.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) translate(-50%, -50%)`;
 
     const dist = Math.hypot(mouseX - lastSparkleX, mouseY - lastSparkleY);
     if (dist > 6 && !prefersReducedMotion) {
@@ -536,8 +537,7 @@ if (isFinePointer && cursorDot && cursorRing && cursorCanvas) {
       ringX += ringVx;
       ringY += ringVy;
 
-      cursorRing.style.left = `${ringX.toFixed(2)}px`;
-      cursorRing.style.top = `${ringY.toFixed(2)}px`;
+      cursorRing.style.transform = `translate3d(${ringX.toFixed(2)}px, ${ringY.toFixed(2)}px, 0) translate(-50%, -50%)`;
     }
 
     cCtx.clearRect(0, 0, cWidth, cHeight);

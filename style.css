@@ -405,8 +405,8 @@ body.is-entered .player-card {
 /* Avatar with 3D depth */
 .avatar-wrap {
   position: relative;
-  width: 94px;
-  height: 94px;
+  width: 176px;
+  height: 88px;
   display: grid;
   place-items: center;
   margin-bottom: 14px;
@@ -416,29 +416,28 @@ body.is-entered .player-card {
 .avatar-ring {
   position: absolute;
   inset: 0;
-  border-radius: 50%;
-  background: conic-gradient(
-    from 0deg,
-    rgba(255, 255, 255, 0.65),
-    rgba(255, 255, 255, 0.08),
-    rgba(167, 139, 250, 0.75),
+  padding: 2px;
+  border-radius: 22px;
+  background: linear-gradient(
+    130deg,
+    rgba(255, 255, 255, 0.72),
+    rgba(255, 255, 255, 0.12),
+    rgba(167, 139, 250, 0.8),
     rgba(255, 255, 255, 0.65)
   );
-  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2px));
-  mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2px));
-  animation: spinSlow 9s linear infinite;
-}
-
-@keyframes spinSlow {
-  to {
-    transform: rotate(360deg);
-  }
+  background-size: 240% 240%;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  animation: borderShimmer 6s ease infinite;
 }
 
 .avatar-core {
-  width: 82px;
-  height: 82px;
-  border-radius: 50%;
+  width: 168px;
+  height: 80px;
+  border-radius: 18px;
   overflow: hidden;
   background: #0a0a0e;
   border: 1px solid rgba(255, 255, 255, 0.18);
@@ -449,14 +448,14 @@ body.is-entered .player-card {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 32% 50%;
+  object-position: center;
   display: block;
 }
 
 .status-dot {
   position: absolute;
-  right: 5px;
-  bottom: 5px;
+  right: -2px;
+  bottom: -2px;
   width: 14px;
   height: 14px;
   border-radius: 50%;
@@ -996,16 +995,9 @@ body.is-entered .player-card {
 }
 
 @media (pointer: fine) {
+  html,
   body,
-  a,
-  button,
-  input,
-  [role="button"],
-  [role="slider"],
-  .enter-screen,
-  .hobby-pill,
-  .project-pill,
-  .progress-bar {
+  body * {
     cursor: none !important;
   }
 
@@ -1024,6 +1016,7 @@ body.is-entered .player-card {
     position: fixed;
     top: 0;
     left: 0;
+    margin: 0;
     width: 32px;
     height: 32px;
     border-radius: 50%;
@@ -1031,7 +1024,7 @@ body.is-entered .player-card {
     box-shadow: 0 0 14px rgba(139, 92, 246, 0.28);
     pointer-events: none;
     z-index: 9998;
-    transform: translate3d(-100px, -100px, 0);
+    transform: translate3d(-100px, -100px, 0) translate(-50%, -50%);
     transition:
       width 0.2s ease,
       height 0.2s ease,
@@ -1061,6 +1054,7 @@ body.is-entered .player-card {
     position: fixed;
     top: 0;
     left: 0;
+    margin: 0;
     width: 6px;
     height: 6px;
     border-radius: 50%;
@@ -1070,7 +1064,7 @@ body.is-entered .player-card {
       0 0 18px rgba(167, 139, 250, 0.75);
     pointer-events: none;
     z-index: 9999;
-    transform: translate3d(-100px, -100px, 0);
+    transform: translate3d(-100px, -100px, 0) translate(-50%, -50%);
     will-change: transform;
   }
 }
