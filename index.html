@@ -3,296 +3,195 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#09051a" />
-  <meta name="description" content="Trang cá nhân phong cách fantasy / cyber-night — một không gian giới thiệu bản thân." />
-  <title>Đinh Việt Anh — Personal Universe</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#060609" />
+  <meta name="description" content="Đinh Việt Anh — Học sinh lớp 9 THCS Quỳnh Lưu. Web Developer & Competitive Programming." />
+  <title>Đinh Việt Anh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div class="loader" id="loader">
-    <div class="loader-orbit"></div>
-    <div class="loader-text"><span id="loaderPct">0</span>%</div>
+  <canvas id="bgCanvas" aria-hidden="true"></canvas>
+  <div class="ambient-glow" aria-hidden="true"></div>
+
+  <!-- Click to enter splash -->
+  <div class="enter-screen" id="enterScreen" role="button" tabindex="0" aria-label="Nhấn để vào trang cá nhân">
+    <span class="enter-text">click to enter...</span>
   </div>
 
-  <canvas id="space"></canvas>
-  <div class="ambient ambient-a"></div>
-  <div class="ambient ambient-b"></div>
-  <div class="noise"></div>
-
-  <div class="cursor-dot" id="cursorDot"></div>
-  <div class="cursor-ring" id="cursorRing"></div>
-  <div class="cursor-label" id="cursorLabel">khám phá</div>
-
-  <header class="nav glass" id="topbar">
-    <a class="brand" href="#home" aria-label="Home">
-      <span class="brand-mark">Y</span>
-      <span>MY<span class="muted">.WORLD</span></span>
-    </a>
-    <nav class="nav-links">
-      <a href="#about">về toi</a>
-      <a href="#skills">kỹ năng</a>
-      <a href="#projects">dự án</a>
-      <a href="#links">Links</a>
-      <a href="#contact">liên hệ</a>
-    </nav>
-    <div class="nav-actions">
-      <button
-    class="icon-btn"
-    id="worldMapBtn"
-    title="World Map"
-    aria-label="Mở World Map"
->
-    ◎
-</button>
-      <button class="icon-btn" id="soundBtn" title="Âm thanh">◒</button>
-      <button class="icon-btn" id="themeBtn" title="Đổi hiệu ứng">✦</button>
-      <a class="cta-mini" href="#links">kết nối <span>↗</span></a>
+  <!-- Top-left floating volume control -->
+  <div class="volume-control glass" id="volumeControl">
+    <button type="button" class="icon-btn" id="muteBtn" aria-label="Tắt hoặc bật âm thanh" title="Âm thanh">
+      <svg id="volIconOn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+      </svg>
+      <svg id="volIconOff" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+        <line x1="23" y1="9" x2="17" y2="15" />
+        <line x1="17" y1="9" x2="23" y2="15" />
+      </svg>
+    </button>
+    <div class="volume-slider-wrap">
+      <input type="range" id="volumeSlider" min="0" max="1" step="0.01" value="0.45" aria-label="Âm lượng" />
     </div>
-  </header>
-
-  <main>
-    <section class="hero section" id="home">
-      <div class="hero-art" aria-hidden="true">
-        <div class="moon"></div>
-        <div class="moon-halo"></div>
-        <div class="cloud cloud-1"></div>
-        <div class="cloud cloud-2"></div>
-        <div class="cloud cloud-3"></div>
-        <div class="orbit orbit-1"></div>
-        <div class="orbit orbit-2"></div>
-      </div>
-
-      <div class="hero-copy reveal">
-        <p class="eyebrow"><span></span> Welcome to my universe</p>
-        <h1>Xin chào, tôi là <span class="gradient-text" data-name="Đinh Việt Anh">Đinh Việt Anh</span>.</h1>
-        <p class="hero-desc">Tôi hiện đang là học sinh lớp 9 tại trường THCS Quỳnh Lưu. Một người thích <strong>code</strong>, thiết kế và biến những ý tưởng nhỏ thành những trải nghiệm web có cá tính. Tôi có nhận code web theo yêu cầu:)) </p>
-        <div class="hero-pills">
-          <span>✦ Front-end</span><span>◈ Creative</span><span>☾ Night Owl</span>
-        </div>
-        <div class="hero-actions">
-          <a class="btn primary magnetic" href="#about">Khám phá tôi <span>↓</span></a>
-          <a class="btn glass magnetic" href="#links">Mạng xã hội <span>↗</span></a>
-        </div>
-        <div class="quick-stats">
-          <div><strong>01+</strong><span>Năm học / làm</span></div>
-          <div><strong>2</strong><span>Dự án</span></div>
-          <div><strong>∞</strong><span>Ý tưởng</span></div>
-        </div>
-      </div>
-
-      <div class="hero-card-wrap reveal delay-2">
-        <div class="profile-card tilt glass" id="profileCard">
-          <div class="profile-card-top">
-            <span class="status-dot"></span> available for collabs
-            <button class="more">•••</button>
-          </div>
-          <div class="avatar-shell">
-            <div class="avatar-ring"></div>
-            <div class="avatar-core">Y</div>
-          </div>
-          <h2>my playlist music</h2>
-          <p class="role">EDM music</p>
-          <div class="location">⌁ Việt Nam · UTC+7</div>
-          <div class="music-card" id="musicCard">
-            <div class="album-orb"></div>
-
-            <div class="track-meta">
-              <strong id="playlistTitle">Bài hát 1</strong>
-              <span id="playlistArtist">Nghệ sĩ</span>
-            </div>
-
-
-
-<div class="playlist-controls">
-
-    <button
-        type="button"
-        id="playlistPrev"
-        class="playlist-btn playlist-prev"
-        aria-label="Bài trước"
-    >
-        <span>‹</span>
-    </button>
-
-    <button
-        type="button"
-        id="playlistPlay"
-        class="playlist-btn playlist-play"
-        aria-label="Phát hoặc tạm dừng"
-    >
-        <span>▶</span>
-    </button>
-
-    <button
-        type="button"
-        id="playlistNext"
-        class="playlist-btn playlist-next"
-        aria-label="Bài tiếp"
-    >
-        <span>›</span>
-    </button>
-
-</div>
-
-</div>
-            <div class="playlist-info" style="display:flex;flex-direction:column;gap:5px;min-width:0;flex:1;margin-left:6px;">
-              <div style="font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.58);">
-                Playlist <span id="playlistCount">01 / 03</span>
-              </div>
-              <div class="wave" id="playlistWave" style="display:flex;align-items:center;gap:3px;height:20px;">
-                <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-              </div>
-            </div>
-
-            <audio id="playlistAudio" preload="metadata"></audio>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-pad" id="about">
-      <div class="section-head reveal"><span class="section-kicker">01 / ABOUT</span><h2>Một chút về tôi</h2><p>Không chỉ là một profile page — đây là nơi gom những điều tạo nên tôi.</p></div>
-      <div class="about-grid">
-        <article class="story-card glass reveal">
-          <div class="card-icon">✦</div>
-          <h3>tôi đang làm gì?</h3>
-          <p>toi thích lập trình, đang theo đuổi lập trình thi đấu để tham gia các kì thi hsg tin cấp tỉnh.</p>
-          <div class="tag-row"><span>c++</span><span>đạp xe</span><span>Web</span>
-        </article>
-        <article class="story-card glass reveal delay-1">
-          <div class="card-icon">⌁</div>
-          <h3>about me</h3>
-          <p> toi hay tò mò về công nghệ, thích học cái mới và thường làm mọi thứ đến khi cảm thấy ổn.</p>
-          <div class="meter"><div><span>c++</span><b>30%</b></div><i><em style="width:30%"></em></i></div>
-          <div class="meter"><div><span>chatgpt</span><b>99%</b></div><i><em style="width:91%"></em></i></div>
-        </article>
-        <article class="story-card glass reveal delay-2">
-          <div class="card-icon">◉</div>
-          <h3>Điều toi theo đuổi</h3>
-          <ul class="clean-list"><li><span>01</span> Làm sản phẩm khiến người dùng nhớ.</li><li><span>02</span> code ổn.</li><li><span>03</span> Tạo trải nghiệm thật có cảm xúc.</li></ul> <span>04 </span> kiếm tiền. </li></ul>
-        </article>
-      </div>
-    </section>
-
-    <section class="section section-pad" id="skills">
-      <div class="section-head reveal"><span class="section-kicker">02 / SKILLS</span><h2>Kỹ năng lập trình của tôi</h2><p>Chọn một skill để xem mô tả nhanh.</p></div>
-      <div class="skill-orbit reveal">
-        <button class="skill-node active" style="--x: 50%;--y: 12%" data-skill="web">Web</button>
-        <button class="skill-node" style="--x: 82%;--y: 34%" data-skill="design">lập trình</button>
-        <button class="skill-node" style="--x: 73%;--y: 78%" data-skill="motion">lập trình thi đấu</button>
-        <button class="skill-node" style="--x: 25%;--y: 78%" data-skill="photo">đạp xe</button>
-        <button class="skill-node" style="--x: 18%;--y: 35%" data-skill="content">chatgpt</button>
-        <div class="skill-core glass"><span id="skillTitle">WEB</span><p id="skillText">c++ - chatgpt - claude</p><div class="skill-line"><i id="skillBar"></i></div><b id="skillPercent">94%</b></div>
-      </div>
-    </section>
-
-<section class="section section-pad" id="projects">
-
-
-  <div class="project-grid">
-
-    <article
-      class="project-card glass tilt reveal"
-      data-project-url="https://class-9a2.pages.dev/"
-      data-project-title="THANH XUÂN 9A2"
-    >
-
-      <div class="project-visual v1 project-main">
-
-        <span>01 · FEATURED PROJECT</span>
-
-        <strong>THANH XUÂN 9A2</strong>
-
-        <div class="project-site-badge">
-          class-9a2.pages.dev ↗
-        </div>
-
-
-        <div class="project-hover">
-
-          <div class="project-hover-icon">
-            ↗
-          </div>
-
-          <span>VIEW PROJECT</span>
-
-        </div>
-
-      </div>
-
-
-      <div class="project-body">
-
-        <span>
-          Website · Memory / Community
-        </span>
-
-        <h3>
-          Thanh Xuân 9A2
-        </h3>
-
-        <p>
-          Website lưu giữ kỷ niệm của lớp 9A2 với thành viên,
-          khoảnh khắc, dòng thời gian, lưu bút và playlist.
-          Giao diện tập trung vào cảm giác hoài niệm và trải nghiệm tương tác.
-        </p>
-
-
-        <div class="project-actions">
-
-          <button
-            type="button"
-            class="project-preview-btn"
-            data-project-open
-          >
-            Xem preview
-            <span>↗</span>
-          </button>
-
-
-          <a
-            href="https://class-9a2.pages.dev/"
-            class="text-link"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Mở website ↗
-          </a>
-
-        </div>
-
-      </div>
-
-    </article>
-
   </div>
 
-
-    <section class="section section-pad" id="links">
-      <div class="section-head reveal"><span class="section-kicker">04 / FIND ME</span><h2>Mạng xã hội & liên kết</h2><p>Một chạm để mở đúng nơi bạn muốn xem tôi hoạt động.</p></div>
-      <div class="links-grid">
-        <a class="social-card glass magnetic reveal" href="https://www.facebook.com/z.vianh/" target="_blank"><span class="social-icon">f</span><span><b>Facebook</b><small>@vianh</small></span><em>↗</em></a>
-        <a class="social-card glass magnetic reveal delay-2" href="https://www.tiktok.com/@_vianh_03" target="_blank"><span class="social-icon">♪</span><span><b>TikTok</b><small>@_vianh_03</small></span><em>↗</em></a>
+  <!-- Centered single-screen stack -->
+  <main class="stage">
+    <section class="profile-card glass" id="profileCard" aria-label="Thông tin cá nhân">
+      <div class="avatar-wrap">
+        <div class="avatar-ring"></div>
+        <div class="avatar-core">Y</div>
+        <span class="status-dot" title="Available for collabs"></span>
       </div>
+
+      <h1 class="display-name">Đinh Việt Anh</h1>
+
+      <div class="badge-bar" aria-label="Huy hiệu">
+        <span class="badge" data-tooltip="Developer · Web & C++">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="16 18 22 12 16 6" />
+            <polyline points="8 6 2 12 8 18" />
+          </svg>
+        </span>
+        <span class="badge" data-tooltip="Lập trình thi đấu (HSG Tin)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
+            <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
+            <path d="M4 22h16" />
+            <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" />
+            <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />
+            <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
+          </svg>
+        </span>
+        <span class="badge" data-tooltip="Night Owl">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+        </span>
+        <span class="badge" data-tooltip="Nhận code web theo yêu cầu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z" />
+          </svg>
+        </span>
+      </div>
+
+      <p class="bio-static">Học sinh lớp 9 · THCS Quỳnh Lưu</p>
+      <p class="bio-typewriter">
+        <span id="typewriterText"></span><span class="cursor-blink" aria-hidden="true">|</span>
+      </p>
+
+      <div class="meta-row">
+        <span class="meta-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+            <circle cx="12" cy="10" r="3" />
+          </svg>
+          Việt Nam (UTC+7)
+        </span>
+        <span class="meta-sep">•</span>
+        <span class="meta-item meta-available">
+          <i class="dot-inline"></i>
+          Available
+        </span>
+      </div>
+
+      <div class="social-row">
+        <a class="social-btn" href="https://www.facebook.com/z.vianh/" target="_blank" rel="noopener noreferrer" aria-label="Facebook · @vianh" title="Facebook · @vianh">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M13.5 22v-8.25h2.77l.42-3.22H13.5V8.48c0-.93.26-1.57 1.6-1.57h1.7V4.03c-.3-.04-1.31-.13-2.49-.13-2.46 0-4.15 1.5-4.15 4.26v2.37H7.38v3.22h2.78V22h3.34Z" />
+          </svg>
+        </a>
+
+        <a class="social-btn" href="https://www.tiktok.com/@_vianh_03" target="_blank" rel="noopener noreferrer" aria-label="TikTok · @_vianh_03" title="TikTok · @_vianh_03">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.75a8.18 8.18 0 0 0 4.76 1.52V6.84a4.84 4.84 0 0 1-1-.15Z" />
+          </svg>
+        </a>
+
+        <button type="button" class="social-btn" id="copyHandleBtn" aria-label="Sao chép @vianh" title="Sao chép @vianh">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+            <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="card-divider"></div>
+
+      <a class="project-pill" href="https://class-9a2.pages.dev/" target="_blank" rel="noopener noreferrer">
+        <span class="project-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M2 12h20" />
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+          </svg>
+        </span>
+        <span class="project-info">
+          <strong>Thanh Xuân 9A2</strong>
+          <small>class-9a2.pages.dev · Kỷ niệm lớp 9A2</small>
+        </span>
+        <span class="project-arrow" aria-hidden="true">↗</span>
+      </a>
     </section>
 
-    <section class="section section-pad contact-section" id="contact">
-      <div class="contact-panel glass reveal">
-        <div><span class="section-kicker">05 / hợp tác?</span><h2>muốn tạo web, trường, lớp, giới thiệu bản thân,...</h2><p>liên hệ những mạng xã hội ở trên để nhắn tin, liên hệ. ( có phí )</p></div>
-        <a class="btn primary magnetic" href="https://www.facebook.com/z.vianh/"> kết bạn và Nhắn cho tôi <span>↗</span></a>
+    <!-- Detached compact music player -->
+    <section class="player-card glass" aria-label="Trình phát nhạc">
+      <div class="player-top">
+        <div class="disc-icon" id="discIcon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9" />
+            <circle cx="12" cy="12" r="2.5" />
+          </svg>
+        </div>
+
+        <div class="track-meta">
+          <div class="track-title-row">
+            <strong id="trackTitle">2gsang</strong>
+            <span class="track-count" id="trackCount">01 / 04</span>
+          </div>
+          <span class="track-artist" id="trackArtist">Obito</span>
+        </div>
+
+        <div class="player-controls">
+          <button type="button" class="ctrl-btn" id="prevBtn" aria-label="Bài trước" title="Bài trước">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M6 6h2v12H6zm3.5 6 8.5 6V6z" />
+            </svg>
+          </button>
+          <button type="button" class="ctrl-btn ctrl-play" id="playBtn" aria-label="Phát hoặc tạm dừng" title="Phát / Tạm dừng">
+            <svg id="playIcon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M8 5v14l11-7z" />
+            </svg>
+            <svg id="pauseIcon" class="hidden" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" />
+            </svg>
+          </button>
+          <button type="button" class="ctrl-btn" id="nextBtn" aria-label="Bài tiếp" title="Bài tiếp">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z" />
+            </svg>
+          </button>
+        </div>
       </div>
+
+      <div class="player-progress-row">
+        <span class="time-label" id="currentTime">0:00</span>
+        <div class="progress-bar" id="progressBar" role="slider" tabindex="0" aria-label="Tiến độ bài hát" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <span class="time-label" id="duration">0:00</span>
+      </div>
+
+      <audio id="audioPlayer" preload="metadata"></audio>
     </section>
   </main>
 
-  <footer class="footer section-pad"><div><strong>Đinh Việt Anh</strong><span>crafted after midnight ✦</span></div><span>© <span id="year"></span> All rights reserved.</span></footer>
-  <div class="scroll-progress"><i id="progress"></i></div>
-  <div class="toast" id="toast">Copied ✓</div>
+  <div class="toast" id="toast" role="status" aria-live="polite">Đã sao chép @vianh</div>
 
-
-  </style>
   <script src="script.js"></script>
 </body>
 </html>
